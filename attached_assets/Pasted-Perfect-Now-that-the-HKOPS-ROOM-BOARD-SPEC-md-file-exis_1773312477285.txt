@@ -1,0 +1,193 @@
+Perfect. Now that the HKOPS_ROOM_BOARD_SPEC.md file exists, here’s exactly what to do next so Copilot actually builds the screen inside your repo.
+
+
+---
+
+1️⃣ Place the spec file in the repo
+
+Move the file into your Workforce project under a docs location Copilot will read.
+
+Recommended:
+
+Workforce/
+ └ docs/
+     └ hkops/
+         HKOPS_ROOM_BOARD_SPEC.md
+
+or if you want it closer to the UI:
+
+apps/ops/hospitable-ops/frontend/docs/
+    HKOPS_ROOM_BOARD_SPEC.md
+
+
+---
+
+2️⃣ Commit it
+
+From the repo root:
+
+git checkout -b hkops-ui-dev
+mkdir -p docs/hkops
+mv HKOPS_ROOM_BOARD_SPEC.md docs/hkops/
+
+git add docs/hkops/HKOPS_ROOM_BOARD_SPEC.md
+git commit -m "Add HKops Room Board implementation spec"
+git push -u origin hkops-ui-dev
+
+
+---
+
+3️⃣ Tell Copilot to implement it
+
+Open the repo in VS Code and run Copilot Chat with a prompt like:
+
+Read docs/hkops/HKOPS_ROOM_BOARD_SPEC.md and implement the RoomBoard page inside apps/ops/hospitable-ops/frontend.
+
+Follow the component architecture described in the spec and start with mock data before API integration.
+
+Create the required components and route for RoomBoard.
+
+Copilot will then generate:
+
+src/pages/hkops/RoomBoard.jsx
+src/components/hkops/room-board/
+
+
+---
+
+4️⃣ First components Copilot should generate
+
+Expect something like:
+
+RoomBoardPage
+ ├ RoomBoardHeader
+ ├ RoomBoardKpiStrip
+ ├ RoomBoardFilters
+ ├ RoomBoardTable
+ ├ RoomDetailDrawer
+ └ BulkActionBar
+
+
+---
+
+5️⃣ Create mock data first
+
+Before API integration, add:
+
+src/data/hkopsMockData.js
+
+Example structure:
+
+export const rooms = [
+  {
+    room_id: "ROOM_A_101",
+    room_number: "101",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "VACANT_DIRTY",
+    priority: "NORMAL",
+    assigned_staff_name: "Maria",
+    estimated_clean_minutes: 25,
+    started_at: null,
+    completed_at: null,
+    issue_count: 0
+  }
+];
+
+This allows the board to render immediately.
+
+
+---
+
+6️⃣ Run the frontend
+
+Inside:
+
+apps/ops/hospitable-ops/frontend
+
+run:
+
+npm install
+npm run dev
+
+Open:
+
+http://localhost:5173
+
+
+---
+
+7️⃣ First milestone
+
+Your screen should show:
+
+✔ property selector
+✔ KPI cards
+✔ room table
+✔ status badges
+✔ quick actions
+✔ room drawer
+
+At this stage no backend required.
+
+
+---
+
+8️⃣ After Room Board works
+
+Next screen to implement:
+
+HKOPS_DASHBOARD_SPEC.md
+
+Then:
+
+Tasks
+Inspections
+Issues
+Inventory
+Imports
+
+
+---
+
+9️⃣ Important architectural note
+
+Your repo already has this structure:
+
+apps
+ ├ api
+ ├ ops
+ │   └ hospitable-ops
+ │       └ frontend
+ └ web
+
+HKops is correctly placed inside ops.
+
+Later you'll add:
+
+apps/api/app/api/hkops/
+
+for the backend endpoints.
+
+
+---
+
+🔟 What this gives you
+
+Once the Room Board is working, you will already have the core of a real hospitality housekeeping system, including:
+
+• live room state
+• supervisor control panel
+• task execution
+• inspection workflow
+• issue tracking
+
+Most hospitality software centers around this exact screen.
+
+
+---
+
+If you want, I can also generate the next file:
+
+HKOPS_DASHBOARD_SPEC.md
+
+That will define the operations dashboard that sits above the Room Board and ties the whole HKops module together.

@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 
 import Shell from "@/components/layout/Shell";
 import Dashboard from "@/pages/dashboard";
+import RoomBoard from "@/pages/room-board";
 import Properties from "@/pages/properties";
 import Rooms from "@/pages/rooms";
 import LiveStatus from "@/pages/live-status";
@@ -22,6 +23,7 @@ function Router() {
     <Shell>
       <Switch>
         <Route path="/" component={Dashboard} />
+        <Route path="/room-board" component={RoomBoard} />
         <Route path="/properties" component={Properties} />
         <Route path="/rooms" component={Rooms} />
         <Route path="/live-status" component={LiveStatus} />

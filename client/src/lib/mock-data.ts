@@ -45,3 +45,66 @@ export const MOCK_INVENTORY = [
   { id: "INV-003", item: "Shampoo (Small)", category: "Amenities", currentStock: 80, parLevel: 500, status: "Critical" },
   { id: "INV-004", item: "Soap Bar", category: "Amenities", currentStock: 450, parLevel: 400, status: "Good" },
 ];
+
+export const MOCK_ROOM_BOARD = [
+  {
+    room_id: "ROOM_A_101",
+    room_number: "101",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "VACANT_DIRTY",
+    priority: "NORMAL",
+    assigned_staff_name: "Maria",
+    estimated_clean_minutes: 25,
+    started_at: null,
+    completed_at: null,
+    issue_count: 0
+  },
+  {
+    room_id: "ROOM_A_102",
+    room_number: "102",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "VACANT_CLEAN",
+    priority: "NORMAL",
+    assigned_staff_name: null,
+    estimated_clean_minutes: 15,
+    started_at: "09:00",
+    completed_at: "09:20",
+    issue_count: 0
+  },
+  {
+    room_id: "ROOM_A_103",
+    room_number: "103",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "OCCUPIED_DIRTY",
+    priority: "HIGH",
+    assigned_staff_name: "Sarah",
+    estimated_clean_minutes: 30,
+    started_at: null,
+    completed_at: null,
+    issue_count: 1
+  },
+  {
+    room_id: "ROOM_A_104",
+    room_number: "104",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "CLEANING",
+    priority: "NORMAL",
+    assigned_staff_name: "Maria",
+    estimated_clean_minutes: 40,
+    started_at: "10:15",
+    completed_at: null,
+    issue_count: 0
+  },
+  {
+    room_id: "ROOM_A_105",
+    room_number: "105",
+    sector_code: "BLDG1_F1",
+    room_operational_status: "OUT_OF_ORDER",
+    priority: "URGENT",
+    assigned_staff_name: null,
+    estimated_clean_minutes: 0,
+    started_at: null,
+    completed_at: null,
+    issue_count: 2
+  }
+];

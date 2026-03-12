@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { 
   LayoutDashboard, 
+  LayoutGrid,
   Building, 
   Bed, 
   Activity, 
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Room Board", href: "/room-board", icon: LayoutGrid },
   { name: "Properties", href: "/properties", icon: Building },
   { name: "Rooms", href: "/rooms", icon: Bed },
   { name: "Live Status", href: "/live-status", icon: Activity },
@@ -44,7 +46,7 @@ export default function Sidebar() {
             Operations
           </p>
           <nav className="space-y-1">
-            {NAV_ITEMS.slice(0, 7).map((item) => {
+            {NAV_ITEMS.slice(0, 8).map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href;
               return (
@@ -71,7 +73,7 @@ export default function Sidebar() {
             Management
           </p>
           <nav className="space-y-1">
-            {NAV_ITEMS.slice(7).map((item) => {
+            {NAV_ITEMS.slice(8).map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href;
               return (
